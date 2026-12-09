@@ -115,6 +115,10 @@ We identify sources as peer-reviewed publications, government/intergovernmental 
 
 Publisher restrictions and network filtering can affect access to otherwise valid sources. Where possible, we provide an open accepted manuscript, an official chapter or an original workbook as an alternative.
 
+## December 9, 2026 addition: M9 study length
+
+M9 adds the duration subgroup from [Gökoğlu & Erdoğdu (2025)](https://doi.org/10.30191/ETS.202507_28(3).TP04): studies lasting more than three months, g = -0.254, 95% CI [-1.003, 0.494], 7 effects (Table 4, p. 272). It is a subset of M7 and is not added to any other sample. Details are in the [M9 audit](dec09-m9-audit.md).
+
 ## Implications for interpretation
 
 We consider evidence of instructional benefit alongside distraction, recreational exposure, wellbeing concerns and the merits of non-digital learning. A favorable average does not validate every product, and an unfavorable association does not establish the same effect for every classroom use.

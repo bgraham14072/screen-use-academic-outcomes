@@ -1,5 +1,11 @@
 # Screen Use & Academic Outcomes: Source Verification Report
 
+## 10 December 2026: access, comprehension and literacy
+
+- **Home internet:** The [Michigan State University report](https://quello.msu.edu/wp-content/uploads/2020/03/Broadband_Gap_Quello_Report_MSU.pdf) already appeared in the digital-divide section. Its Homework Completion section supplies the descriptive percentages, and Appendix D, Table D3 supplies the adjusted GPA associations. These are not intervention effects.
+- **Reading disabilities:** [Wood et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5494021/) explicitly define their notation d̄ as Hedges’ g. M10 records the reported overall effect and interval. The study-design contrasts appear only as context for that result.
+- **English learners:** [Lee et al.](https://www.tandfonline.com/doi/full/10.1080/09588221.2020.1774612) report ES = 0.47 in the publisher abstract. The exact estimator and pooled confidence interval could not be verified there; the finding is narrative only. See the [exact-value ledger](new-values-ledger.csv) for each number and locator.
+
 Brian S. Graham, Ed.D., Donna DeSiato, Ed.D., Kusum Sinha, Ed.D., Jared Bloom, Ed.D., and Matthew Gaven
 
 17 November 2026

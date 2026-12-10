@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import {execFileSync} from "node:child_process";
+const root=new URL("..",import.meta.url);
+const read=f=>fs.readFileSync(new URL("site/"+f,root),"utf8");
+const ctx=vm.createContext({});
+const run=f=>vm.runInContext(read(f),ctx);
+for(const f of ["data.js","policy-data.js","personalized-data.js","ai-tutoring-packet-data.js","dec09-register.js","dec09-duration.js"])run(f);
+const rows=()=>JSON.parse(vm.runInContext("JSON.stringify(records)",ctx));
+const prior=rows();run("dec10-access-register.js");const current=rows();
+assert.equal(prior.length,43);assert.deepEqual(current.slice(0,-1),prior);
+const {id,metric,value,low,high,n}=current.at(-1);
+assert.deepEqual([id,metric,value,low,high,n],["M10","g",0.35,0.14,0.56,null]);
+assert.ok(read("new-values-ledger.csv").startsWith(execFileSync("git",["show","fab3a32:site/new-values-ledger.csv"],{cwd:root,encoding:"utf8"})));
+console.log("PASS: prior 43 rows identical; only M10 appended; ledger append-only.");

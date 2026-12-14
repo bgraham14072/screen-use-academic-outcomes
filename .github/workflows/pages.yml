@@ -5,6 +5,8 @@ on:
     branches: [master]
     paths:
       - "site/**"
+      - "v2/**"
+      - "stage-pages.cjs"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,6 +30,8 @@ jobs:
         uses: actions/checkout@v6
       - name: Check JavaScript syntax
         run: |
+          for file in v2/*.js v2/archive/*.js site/*.js; do node --check "$file"; done
+          node stage-pages.cjs
           node --check site/app.js
           node --check site/data.js
           node --check site/practice.js
@@ -40,7 +44,7 @@ jobs:
       - name: Upload static dashboard
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: public-build
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

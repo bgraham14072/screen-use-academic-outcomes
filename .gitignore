@@ -8,3 +8,7 @@ test-export.csv
 node_modules/
 __pycache__/
 audit-inputs/
+v2/archive/*
+!v2/archive/app.js
+!v2/archive/index.html
+public-build/

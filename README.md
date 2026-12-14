@@ -4,7 +4,13 @@ A source-linked research dashboard for comparing intentional educational technol
 
 **Open the dashboard:** [Screen Use & Academic Outcomes](https://bgraham14072.github.io/screen-use-academic-outcomes/)
 
-## Dashboard
+## Version 2.0
+
+The main experience is in `v2/`. Run `node stage-pages.cjs` and serve `public-build/` locally to test the release. This assembles the advanced explorer from `site/` with two presentation overrides, preserving both legacy bookmarks and direct download paths. The primary navigation is Home, Essential Questions, Research Library, Decision Tools, Policy & Equity and About.
+
+For research updates, keep the protected source data in `site/`. Refresh the snapshot with `node build-v2.cjs` using Playwright and Chromium, check the mappings in `v2/research.js`, and run `node generate-ledger.cjs` before staging. Review the baseline count assertions when intentionally adding research. Audio must match each short answer. Run `node qa-v2.cjs` with the staged site served at port 8972 or set ROOT to its URL with a trailing slash.
+
+## Original dashboard and advanced explorer
 
 Primary navigation has eight groups: For Policymakers, Evidence, Wellbeing, Paper & Notes, NY Research & FOCUS Act, For Educators, Methods, and About. For Educators contains Research to Classroom Practice, Instructional Added Value, Early Reading Evidence, and Added Value & Opportunity Cost. Existing section fragments remain supported, including `#practice`, `#added`, `#reading`, and `#reflection`; `#educators` opens the educator group.
 
@@ -56,9 +62,9 @@ QA.md              Acceptance criteria and verification notes
 
 ## Deployment
 
-GitHub Pages publishes the contents of `site/` through `.github/workflows/pages.yml`. The workflow checks JavaScript syntax, uploads only the static dashboard folder, and deploys it to GitHub Pages.
+GitHub Pages publishes the contents of `public-build/` through `.github/workflows/pages.yml`. The workflow checks JavaScript syntax, stages only public dashboard files, and deploys to GitHub Pages.
 
-Changes to `site/` or the publishing workflow on the `master` branch automatically trigger deployment. You can also run **Deploy dashboard to GitHub Pages** manually from the repository's **Actions** tab. No build command, backend, database, or deployment secret is required.
+Changes to `site/`, `v2/`, the staging script or the publishing workflow on `master` trigger deployment. The workflow can also be run from Actions.
 
 Share the [GitHub Pages dashboard](https://bgraham14072.github.io/screen-use-academic-outcomes/) with people who want to use the tool. Share the [repository](https://github.com/bgraham14072/screen-use-academic-outcomes) with people who want to inspect the source. Both are public.
 
